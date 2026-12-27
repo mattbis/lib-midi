@@ -23,19 +23,25 @@ Zero-dependency Standard MIDI File (SMF) integrity, convention, and "no bum note
 local\sh\build-midi-validate.cmd
 ```
 
-This builds `var\dist\midi-validate.exe` and `var\dist\mtz_midi_validate.dll` offline using `cargo build -p mtz-midi-validate --release --offline`.
+```bash
+./local/sh/build-midi-validate.sh
+```
 
-### PowerShell
+This builds `var/dist/midi-validate` (`.exe` on Windows) and `mtz_midi_validate` shared library (`.dll` / `.so` / `.dylib`) offline using `cargo build -p mtz-midi-validate --release --offline`.
+
+### PowerShell / `cmd.exe` / Bash (`*nix`)
 
 ```powershell
 .\local\sh\midi-validate.ps1 song.mid --strict --key C --scale major
 $report = .\local\sh\midi-validate.ps1 song.mid -AsObject
 ```
 
-### `cmd.exe`
-
 ```cmd
 local\sh\midi-validate.cmd song.mid --strict --key C --scale major
+```
+
+```bash
+./local/sh/midi-validate.sh song.mid --strict --key C --scale major
 ```
 
 ### Python 3 (in-process C ABI via `ctypes`)

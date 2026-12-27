@@ -10,7 +10,7 @@ Multi-tool MIDI DSP, conversion, and plugin workspace by **mtz**.
   - **[`src-rs.dev/xtask`](src-rs.dev/xtask)**: `nih_plug_xtask` bundler utility for building VST3/CLAP plugin packages.
 - **[`src-py3.dev/`](src-py3.dev)**: Python 3 `lib-agent` bindings (`ctypes` -> `mtz_midi_validate.dll`).
 - **[`src-mjs.dev/`](src-mjs.dev)** & **[`src-mjs.testing/`](src-mjs.testing)**: Node.js MJS `lib-agent` bindings and `node --test` suite.
-- **[`local/sh/`](local/sh)**: PowerShell (`.ps1`) and `cmd.exe` (`.cmd`) CLI wrappers and build scripts.
+- **[`local/sh/`](local/sh)**: PowerShell (`.ps1`), `cmd.exe` (`.cmd`), and POSIX bash (`.sh`) CLI wrappers and build scripts.
 - **[`doc/`](doc)**: Per-tool documentation, architecture notes, and changelogs.
   - **[`doc/midi-validate/README.md`](doc/midi-validate/README.md)**: Usage guide and multi-language API reference for `midi-validate`.
   - **[`doc/realtime-midi/README.md`](doc/realtime-midi/README.md)**: User guide, DAW routing instructions, and build reference for `mtz-realtime-midi`.
