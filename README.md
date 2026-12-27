@@ -23,7 +23,7 @@ Multi-tool MIDI DSP, conversion, and plugin workspace by **mtz**.
 # Run all unit tests (Rust, Python, Node)
 cargo test --workspace --offline
 python -B -m unittest discover -s src-py3.dev -p "test_*.py" -v
-node --test src-mjs.testing/libag_midi_validate.test.mjs
+node --test src-mjs.testing/libmidi_midi_validate.test.mjs
 
 # Build and stage midi-validate.exe + mtz_midi_validate.dll into var/dist/
 .\local\sh\build-midi-validate.cmd

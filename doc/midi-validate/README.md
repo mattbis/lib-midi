@@ -47,23 +47,23 @@ local\sh\midi-validate.cmd song.mid --strict --key C --scale major
 ### Python 3 (in-process C ABI via `ctypes`)
 
 ```python
-from src_py3_dev import libag_midi_validate  # or add src-py3.dev to PYTHONPATH
+from src_py3_dev import libmidi_midi_validate  # or add src-py3.dev to PYTHONPATH
 ```
 
 ```powershell
-python -B src-py3.dev\libag_midi_validate.py song.mid --strict --key C --scale major
+python -B src-py3.dev\libmidi_midi_validate.py song.mid --strict --key C --scale major
 ```
 
 ### Node.js (MJS)
 
 ```javascript
-import { midi_validate_file, libag_MidiValidator } from './src-mjs.dev/libag_midi_validate.mjs'
+import { midi_validate_file, libmidi_MidiValidator } from './src-mjs.dev/libmidi_midi_validate.mjs'
 
 const report= midi_validate_file('song.mid', { strict: true, key: 'C', scale: 'major' })
 ```
 
 ```powershell
-node src-mjs.dev\libag_midi_validate.mjs song.mid --strict
+node src-mjs.dev\libmidi_midi_validate.mjs song.mid --strict
 ```
 
 ## Industrial Batch Runner (10M+ MIDI Files)
