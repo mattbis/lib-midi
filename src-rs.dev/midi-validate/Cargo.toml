@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "mtz-midi-validate"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Zero-dependency Standard MIDI File (SMF) integrity, convention, and bum-note validator library, C ABI, and CLI"
+
+[lib]
+name = "mtz_midi_validate"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "midi-validate"
+path = "src/main.rs"

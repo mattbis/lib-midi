@@ -1,4 +1,5 @@
 /target
+/var
 /dist/*.vst3
 /dist/*.clap
 /dist/*.dll

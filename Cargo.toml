@@ -1,6 +1,7 @@
 [workspace]
 members = [
     "src-rs.dev/realtime-midi",
+    "src-rs.dev/midi-validate",
     "src-rs.dev/xtask",
 ]
 resolver = "2"
