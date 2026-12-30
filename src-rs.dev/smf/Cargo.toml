@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "mtz-smf"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Zero-dependency bidirectional Standard MIDI File (SMF) AST, codec, tempo map, and format converter"

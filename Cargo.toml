@@ -1,5 +1,8 @@
 [workspace]
 members = [
+    "src-rs.dev/midi-core",
+    "src-rs.dev/smf",
+    "src-rs.dev/midi-tools",
     "src-rs.dev/realtime-midi",
     "src-rs.dev/midi-validate",
     "src-rs.dev/xtask",

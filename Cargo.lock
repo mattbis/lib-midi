@@ -1004,6 +1004,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "mtz-midi-core"
+version = "0.1.0"
+
+[[package]]
+name = "mtz-midi-tools"
+version = "0.1.0"
+dependencies = [
+ "mtz-midi-core",
+ "mtz-smf",
+]
+
+[[package]]
 name = "mtz-midi-validate"
 version = "0.1.0"
 
@@ -1016,6 +1028,10 @@ dependencies = [
  "nih_plug_egui",
  "parking_lot",
 ]
+
+[[package]]
+name = "mtz-smf"
+version = "0.1.0"
 
 [[package]]
 name = "ndk"

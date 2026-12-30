@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "mtz-midi-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Zero-dependency shared MIDI theory, pitch, scale, chord, and CC/RPN/NRPN primitives"

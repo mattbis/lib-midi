@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "mtz-midi-tools"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Zero-dependency MIDI repair, transform, and normalizer library, C ABI, and CLIs"
+
+[lib]
+name = "mtz_midi_tools"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "midi-repair"
+path = "src/bin/midi_repair.rs"
+
+[[bin]]
+name = "midi-transform"
+path = "src/bin/midi_transform.rs"
+
+[dependencies]
+mtz-midi-core = { path = "../midi-core" }
+mtz-smf = { path = "../smf" }
