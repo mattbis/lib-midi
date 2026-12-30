@@ -2,8 +2,16 @@
 // Copyright (C) mtz & Contributors — Free Software (GNU GPLv3)
 
 // 2p
+use crate::probe::ProbeReport;
 use crate::repair::RepairReport;
 use crate::transform::TransformReport;
+
+fn json_escape(s: &str) -> String {
+    s.replace('\\', "\\\\")
+        .replace('"', "\\\"")
+        .replace('\n', "\\n")
+        .replace('\r', "\\r")
+}
 
 pub fn repair_report_to_json(r: &RepairReport) -> String {
     format!(
@@ -37,10 +45,50 @@ pub fn transform_report_to_json(r: &TransformReport) -> String {
 }
 
 pub fn error_to_json(msg: &str) -> String {
-    let escaped = msg
-        .replace('\\', "\\\\")
-        .replace('"', "\\\"")
-        .replace('\n', "\\n")
-        .replace('\r', "\\r");
+    let escaped = json_escape(msg);
     format!("{{\"ok\":false,\"error\":\"{escaped}\"}}")
+}
+
+pub fn probe_report_to_json(r: &ProbeReport) -> String {
+    let ports_json: Vec<String> = r
+        .ports
+        .iter()
+        .map(|p| {
+            format!(
+                "{{\"direction\":\"{}\",\"index\":{},\"name\":\"{}\",\"manufacturer_id\":{},\"product_id\":{}}}",
+                p.direction.as_str(),
+                p.index,
+                json_escape(&p.name),
+                p.manufacturer_id,
+                p.product_id
+            )
+        })
+        .collect();
+    let q_json = match &r.query {
+        Some(q) => format!("\"{}\"", json_escape(q)),
+        None => "null".to_owned(),
+    };
+    let in_ok = match r.input_open_ok {
+        Some(b) => b.to_string(),
+        None => "null".to_owned(),
+    };
+    let out_ok = match r.output_open_ok {
+        Some(b) => b.to_string(),
+        None => "null".to_owned(),
+    };
+    format!(
+        "{{\"ok\":true,\"os_backend\":\"{}\",\"query\":{},\"input_open_ok\":{},\"input_status\":\"{}\",\"output_open_ok\":{},\"output_status\":\"{}\",\"protocol_guess\":\"{}\",\"has_identity\":{},\"has_midi_ci\":{},\"mpe_likely\":{},\"live_messages\":{},\"ports\":[{}]}}",
+        json_escape(r.os_backend),
+        q_json,
+        in_ok,
+        json_escape(&r.input_status),
+        out_ok,
+        json_escape(&r.output_status),
+        json_escape(&r.protocol_guess),
+        r.identity.is_some(),
+        r.midi_ci.is_some(),
+        r.traffic.is_mpe_likely(),
+        r.traffic.total_messages,
+        ports_json.join(",")
+    )
 }

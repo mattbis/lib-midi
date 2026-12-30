@@ -20,6 +20,10 @@ path = "src/bin/midi_repair.rs"
 name = "midi-transform"
 path = "src/bin/midi_transform.rs"
 
+[[bin]]
+name = "midi-probe"
+path = "src/bin/midi_probe.rs"
+
 [dependencies]
 mtz-midi-core = { path = "../midi-core" }
 mtz-smf = { path = "../smf" }

@@ -6,6 +6,8 @@
 
 pub mod ffi;
 pub mod json;
+pub mod probe;
+pub mod probe_winmm;
 pub mod repair;
 pub mod transform;
 
